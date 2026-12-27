@@ -63,6 +63,24 @@ input, select, textarea { font-family: inherit; font-size: 16px; }
 @keyframes toastIn { from { transform: translate(-50%, 12px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 
 /* ===== App shell ===== */
+/* Fixed invisible top edge. iOS 26+ samples the first full-width fixed box at the
+   top centre: it paints the status bar in this colour and hides the top fade/cut.
+   background-clip:text means nothing is actually drawn by this strip. */
+.ios-top-edge, .overlay-edge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow: hidden;
+}
+.ios-top-edge { z-index: 90; background-color: #13253f; }
+.overlay-edge { background-color: rgba(8, 14, 24, 0.5); }
+
 .app {
   display: flex;
   flex-direction: column;
@@ -82,7 +100,8 @@ input, select, textarea { font-family: inherit; font-size: 16px; }
   justify-content: space-between;
   gap: 10px;
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-  background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 60%, var(--navy-3) 100%);
+  background-color: #13253f;
+  background-image: linear-gradient(180deg, #13253f 0%, #1d3c62 60%, #2a5487 100%);
   color: #fff;
   flex-shrink: 0;
 }
@@ -799,7 +818,8 @@ input, select, textarea { font-family: inherit; font-size: 16px; }
   justify-content: center;
   padding: 22px;
   overflow-y: auto;
-  background:
+  background-color: #0d1829;
+  background-image:
     radial-gradient(700px 420px at 12% 8%, rgba(64, 116, 179, 0.45) 0%, transparent 60%),
     radial-gradient(600px 380px at 88% 92%, rgba(35, 82, 130, 0.5) 0%, transparent 58%),
     linear-gradient(135deg, #0d1829 0%, #152b49 50%, #1f3f66 100%);

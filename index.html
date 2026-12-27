@@ -4,11 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Department Resource Manager</title>
-  <meta name="theme-color" content="#16294a">
+  <meta name="theme-color" content="#13253f">
   <meta name="description" content="Department of Zoology (PG-SF) — Resource & Laboratory Management System (mobile)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Dept Assets">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -17,8 +16,12 @@
 </head>
 <body>
 
+  <!-- Fixed top edge: gives iOS 26+ Home Screen apps the header colour for the status bar -->
+  <div class="ios-top-edge" aria-hidden="true"></div>
+
   <!-- First-run setup -->
   <div id="setup-screen" class="setup-screen hidden">
+    <div class="ios-top-edge" aria-hidden="true"></div>
     <div class="setup-card">
       <div class="setup-emblem" data-icon="microscope" data-icon-size="30"></div>
       <h1>Department Resource Manager</h1>
@@ -78,6 +81,7 @@
 
   <!-- Bottom sheet -->
   <div id="sheet-overlay" class="sheet-overlay hidden" onclick="if(event.target===this)M.closeSheet()">
+    <div class="overlay-edge" aria-hidden="true"></div>
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
@@ -92,6 +96,7 @@
 
   <!-- Confirm dialog -->
   <div id="confirm-overlay" class="confirm-overlay hidden">
+    <div class="overlay-edge" aria-hidden="true"></div>
     <div class="confirm-box">
       <h3 id="confirm-title"></h3>
       <p id="confirm-msg"></p>
