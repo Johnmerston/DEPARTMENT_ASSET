@@ -263,11 +263,11 @@ input, select, textarea { font-family: inherit; font-size: 16px; }
   color: var(--muted);
   flex-shrink: 0;
 }
-.badge.green { background: var(--green-soft); color: var(--green); }
-.badge.amber { background: var(--amber-soft); color: var(--amber); }
-.badge.red { background: var(--red-soft); color: var(--red); }
-.badge.blue { background: var(--blue-soft); color: var(--blue); }
-.badge.violet { background: var(--violet-soft); color: var(--violet); }
+.badge.green { background: var(--green-soft); color: #166534; }
+.badge.amber { background: var(--amber-soft); color: #92400e; }
+.badge.red { background: var(--red-soft); color: #b91c1c; }
+.badge.blue { background: var(--blue-soft); color: #1d4ed8; }
+.badge.violet { background: var(--violet-soft); color: #5b21b6; }
 
 /* ===== Resource rows (dashboard lists) ===== */
 .res-row {

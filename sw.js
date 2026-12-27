@@ -1,11 +1,12 @@
 /* Department Resource Manager — mobile service worker */
-const CACHE = 'drm-mobile-v3';
+const CACHE = 'drm-mobile-v4';
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './js/app.js',
   './manifest.webmanifest',
+  './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
