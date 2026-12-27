@@ -65,6 +65,7 @@ const state = {
   search: '',
   auth: null,
   syncing: false,
+  legacyMode: false,
   bootError: null
 };
 
@@ -380,13 +381,24 @@ async function syncNow(opts = {}) {
   updateSyncStatus();
   try {
     const sep = state.url.indexOf('?') >= 0 ? '&' : '?';
-    const resp = await fetch(state.url + sep + 'action=mobilePull&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const text = await resp.text();
-    let json;
-    try { json = JSON.parse(text); } catch (e) { throw new Error('The URL did not return JSON. Check the Web App URL.'); }
+    const pull = async (action) => {
+      const resp = await fetch(state.url + sep + 'action=' + action + '&t=' + Date.now(), { cache: 'no-store', redirect: 'follow' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const text = await resp.text();
+      let json;
+      try { json = JSON.parse(text); } catch (e) { throw new Error('The URL did not return JSON. Check the Web App URL.'); }
+      return json;
+    };
+    let json = await pull('mobilePull');
+    let legacy = false;
+    // Older deployed script without mobilePull: fall back to the standard pull action (read-only)
+    if (json && typeof json.error === 'string' && /unknown action.*mobilepull/i.test(json.error)) {
+      legacy = true;
+      json = await pull('pull');
+    }
     if (json && json.error) throw new Error(json.error);
     if (!json || typeof json !== 'object' || !Array.isArray(json.instruments)) throw new Error('Unexpected data from the sheet.');
+    state.legacyMode = legacy;
     state.data = normalizeData(json);
     state.syncedAt = new Date().toISOString();
     state.bootError = null;
@@ -696,6 +708,7 @@ function viewExperiments() {
     <div class="page-head head-row">
       <div><h1>Experiments</h1><p>${exps.length} experiment${exps.length === 1 ? '' : 's'} · readiness from current stock</p></div>
     </div>
+    ${state.legacyMode ? `<div class="note" style="margin-top:0;margin-bottom:12px;">${icon('alert', 14)} The deployed Apps Script is an older version, so experiment requirement data is not available yet. Paste the updated <b>Code.gs</b> into Apps Script and redeploy it as a new version to see accurate readiness and enable editing.</div>` : ''}
     ${exps.length === 0 ? `<div class="empty"><div class="empty-ic">${icon('clipboard', 24)}</div><h3>No experiments</h3><p>Experiments created on the desktop app appear here.</p></div>` : `
     <div class="list">
       ${exps.map(e => {
@@ -934,6 +947,7 @@ function viewSettings() {
         Last synced: ${state.syncedAt ? esc(new Date(state.syncedAt).toLocaleString()) : 'never'}<br>
         The URL is stored only on this device — it is never committed to the repository.
       </div>
+      ${state.legacyMode ? `<div class="note" style="border-color:var(--amber);color:var(--amber);">${icon('alert', 14)} Connected to an older deployment of the script. Paste the updated Code.gs in Apps Script and redeploy a new version to enable editing and experiment requirements.</div>` : ''}
     </div>
 
     <div class="card">

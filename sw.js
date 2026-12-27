@@ -1,5 +1,5 @@
 /* Department Resource Manager — mobile service worker */
-const CACHE = 'drm-mobile-v1';
+const CACHE = 'drm-mobile-v2';
 const ASSETS = [
   './',
   './index.html',
