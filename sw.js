@@ -1,5 +1,5 @@
 /* Department Resource Manager — mobile service worker */
-const CACHE = 'drm-mobile-v5';
+const CACHE = 'drm-mobile-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -43,9 +43,9 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first so updates arrive right away; fall back to cached files when offline
+  // Network-first (revalidate with the server so deploys arrive right away); fall back to cache offline
   event.respondWith(
-    fetch(req).then(res => {
+    fetch(req, { cache: 'no-cache' }).then(res => {
       if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
