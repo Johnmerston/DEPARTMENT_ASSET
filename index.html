@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Department Resource Manager</title>
+  <meta name="theme-color" content="#16294a">
+  <meta name="description" content="Department of Zoology (PG-SF) — Resource & Laboratory Management System (mobile)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dept Assets">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- First-run setup -->
+  <div id="setup-screen" class="setup-screen hidden">
+    <div class="setup-card">
+      <div class="setup-emblem" data-icon="microscope" data-icon-size="30"></div>
+      <h1>Department Resource Manager</h1>
+      <p class="setup-sub">Department of Zoology (PG-SF)<br>PSG College of Arts &amp; Science</p>
+      <div class="setup-block">
+        <label for="setup-url">Google Apps Script Web App URL</label>
+        <input id="setup-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+        <p class="setup-hint">Paste the Web App URL deployed from your departmental Apps Script. It is stored only on this device.</p>
+        <button class="btn btn-primary btn-block" onclick="M.submitSetup()">Connect &amp; Load Data</button>
+        <button class="btn btn-outline btn-block hidden" id="setup-offline-btn" onclick="M.continueOffline()">Continue with saved data</button>
+        <div class="setup-error hidden" id="setup-error"></div>
+      </div>
+      <p class="setup-foot">Resource &amp; Laboratory Management System</p>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app" class="app hidden">
+    <header class="appbar">
+      <div class="appbar-left">
+        <div class="appbar-logo" data-icon="microscope" data-icon-size="20"></div>
+        <div class="appbar-title">
+          <div class="appbar-dept">Department of Zoology (PG-SF)</div>
+          <div class="appbar-sub" id="sync-status">Not synced yet</div>
+        </div>
+      </div>
+      <div class="appbar-actions">
+        <button class="appbar-btn" id="btn-refresh" onclick="M.refresh()" title="Refresh" aria-label="Refresh">
+          <span data-icon="refresh" data-icon-size="19"></span>
+        </button>
+        <button class="appbar-btn" id="btn-account" onclick="M.accountAction()" title="Account" aria-label="Account">
+          <span data-icon="user" data-icon-size="19"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="main"></main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button class="nav-btn active" data-tab="home" onclick="M.go('home')">
+        <span data-icon="home" data-icon-size="21"></span><span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="assets" onclick="M.go('assets')">
+        <span data-icon="flask" data-icon-size="21"></span><span>Assets</span>
+      </button>
+      <button class="nav-btn" data-tab="experiments" onclick="M.go('experiments')">
+        <span data-icon="clipboard" data-icon-size="21"></span><span>Experiments</span>
+      </button>
+      <button class="nav-btn" data-tab="search" onclick="M.go('search')">
+        <span data-icon="search" data-icon-size="21"></span><span>Search</span>
+      </button>
+      <button class="nav-btn" data-tab="more" onclick="M.go('more')">
+        <span data-icon="grid" data-icon-size="21"></span><span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom sheet -->
+  <div id="sheet-overlay" class="sheet-overlay hidden" onclick="if(event.target===this)M.closeSheet()">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 id="sheet-title"></h2>
+        <button class="sheet-close" onclick="M.closeSheet()" aria-label="Close">
+          <span data-icon="x" data-icon-size="20"></span>
+        </button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Confirm dialog -->
+  <div id="confirm-overlay" class="confirm-overlay hidden">
+    <div class="confirm-box">
+      <h3 id="confirm-title"></h3>
+      <p id="confirm-msg"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" id="confirm-no">Cancel</button>
+        <button class="btn btn-danger" id="confirm-yes">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
